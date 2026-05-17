@@ -15,6 +15,7 @@ interface CommonsApi {
         @Query("ggsradius") radius: Int = 500,
         @Query("ggslimit") limit: Int = 1000,
         @Query("ggsnamespace") namespace: Int = 6,
+        @Query("ggsoffset") offset: Int = 0,
         @Query("prop") prop: String = "imageinfo",
         @Query("iiprop") iiprop: String = "url"
     ): CommonsPhotoResponse

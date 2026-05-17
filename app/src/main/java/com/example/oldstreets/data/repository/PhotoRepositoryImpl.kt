@@ -3,6 +3,7 @@ package com.example.oldstreets.data.repository
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import com.example.oldstreets.data.datasource.MergedHistoricalPhotosPagingSource
 import com.example.oldstreets.data.remote.api.PastVuApi
 import com.example.oldstreets.domain.model.HistoricalPhoto
 import com.example.oldstreets.domain.repository.PhotoDataSource
@@ -23,8 +24,10 @@ class PhotoRepositoryImpl @Inject constructor(
         lat: Double,
         lon: Double
     ): Flow<PagingData<HistoricalPhoto>> {
-        val pagingSource = dataSources.firstOrNull()?.getHistoricalPhotos(lat, lon)
+        val pagingSource = dataSources.mapNotNull { it.getHistoricalPhotos(lat, lon) }
             ?: return flowOf(PagingData.empty())
+
+        val mergedSource = MergedHistoricalPhotosPagingSource(pagingSource)
 
         return Pager(
             config = PagingConfig(
@@ -32,6 +35,6 @@ class PhotoRepositoryImpl @Inject constructor(
                 enablePlaceholders = false,
                 initialLoadSize = 40
             )
-        ) { pagingSource }.flow
+        ) { mergedSource }.flow
     }
 }

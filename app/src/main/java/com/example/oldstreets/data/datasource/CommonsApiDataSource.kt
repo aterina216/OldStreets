@@ -8,6 +8,7 @@ import com.example.oldstreets.data.remote.dto.commons.CommonsPhotoResponse
 import com.example.oldstreets.domain.model.HistoricalPhoto
 import com.example.oldstreets.domain.repository.PhotoDataSource
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.minutes
 
 class CommonsApiDataSource @Inject constructor(
     private val commonsApi: CommonsApi
@@ -19,7 +20,11 @@ class CommonsApiDataSource @Inject constructor(
 
         return object : PagingSource<Int, HistoricalPhoto>() {
             override fun getRefreshKey(state: PagingState<Int, HistoricalPhoto>): Int? {
-                return null
+                return state.anchorPosition?.let {
+                    anchorPosition ->
+                    state.closestPageToPosition(anchorPosition)?.prevKey?.plus(1)
+                        ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(1)
+                }
             }
 
             override suspend fun load(params: LoadParams<Int>): LoadResult<Int, HistoricalPhoto> {
@@ -34,7 +39,7 @@ class CommonsApiDataSource @Inject constructor(
                     Log.d("PhotoSource", "Commons: загружаю фото для $lat, $lon, страница $page")
 
                     val response = commonsApi.getNearbyPhotos(
-                        coord = coord, radius = radius, limit = pageSize
+                        coord = coord, radius = radius, limit = pageSize, offset = offset
                     )
                     val photos = extractPhotoFromResponse(response)
                     Log.d("CommonsPaging", "Loaded ${photos.size} photos, page=$page")
