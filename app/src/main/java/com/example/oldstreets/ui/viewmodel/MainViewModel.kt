@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.room.Query
+import com.example.oldstreets.data.db.entity.HistoryPhotoEntity
+import com.example.oldstreets.data.repository.HistoryRepository
 import com.example.oldstreets.domain.model.City
 import com.example.oldstreets.domain.model.HistoricalPhoto
 import com.example.oldstreets.domain.model.Street
@@ -21,7 +23,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 class MainViewModel(private val adressRepository: AddressRepository,
-    private val photoRepository: PhotoRepository) : ViewModel() {
+    private val photoRepository: PhotoRepository,
+    private val historyRepository: HistoryRepository) : ViewModel() {
 
     private var _cities = MutableStateFlow<List<City>>(emptyList())
     val cities: StateFlow<List<City>> = _cities
@@ -120,4 +123,9 @@ class MainViewModel(private val adressRepository: AddressRepository,
         _error.value = null
     }
 
+    fun addToHistory(photo: HistoricalPhoto) {
+        viewModelScope.launch {
+            historyRepository.insertPhoto(photo)
+        }
+    }
 }

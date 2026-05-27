@@ -18,11 +18,12 @@ import com.example.oldstreets.ui.screen.HistoryScreen
 import com.example.oldstreets.ui.screen.LocationScreen
 import com.example.oldstreets.ui.screen.PhotoDetailScreen
 import com.example.oldstreets.ui.screen.SettingsScreen
+import com.example.oldstreets.ui.viewmodel.HistoryViewModel
 import com.example.oldstreets.ui.viewmodel.MainViewModel
 import java.net.URLDecoder
 
 @Composable
-fun InitNavigation(viewModel: MainViewModel) {
+fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel) {
 
     val navController = rememberNavController()
 
@@ -33,21 +34,32 @@ fun InitNavigation(viewModel: MainViewModel) {
             composable("home") {
                 LocationScreen(viewModel, navController)
             }
-            composable("photo") {
-                val photo by viewModel.selectedPhoto.collectAsState()
-                photo?.let {
-                    PhotoDetailScreen(navController, it)
+            composable("history_photo") {
+                val historyPhoto by historyViewModel.selectedPhoto.collectAsState()
+                historyPhoto?.let {
+                    PhotoDetailScreen(navController, it, viewModel)
                 } ?: run {
                     LaunchedEffect(Unit) {
                         navController.navigate("home")
                     }
                 }
             }
+            composable("photo") {
+                val photo by viewModel.selectedPhoto.collectAsState()
+                photo?.let {
+                    PhotoDetailScreen(navController, it, viewModel)
+                } ?: run {
+                    LaunchedEffect(Unit) {
+                        navController.navigate("home")
+                    }
+                }
+            }
+
             composable("favorites") {
                 FavoritesScreen()
             }
             composable("history") {
-                HistoryScreen()
+                HistoryScreen(historyViewModel, navController)
             }
             composable("settings") {
                 SettingsScreen()

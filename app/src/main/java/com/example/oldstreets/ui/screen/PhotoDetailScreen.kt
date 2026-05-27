@@ -19,6 +19,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -27,13 +28,22 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.example.oldstreets.domain.mapper.Mapper.toHistoricalEntity
 import com.example.oldstreets.domain.model.HistoricalPhoto
+import com.example.oldstreets.ui.viewmodel.MainViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PhotoDetailScreen(navController: NavController, photo: HistoricalPhoto) {
+fun PhotoDetailScreen(
+    navController: NavController, photo: HistoricalPhoto,
+    viewModel: MainViewModel
+) {
 
     val context = LocalContext.current
+
+    LaunchedEffect(photo) {
+        viewModel.addToHistory(photo)
+    }
 
     Scaffold(
         topBar = {

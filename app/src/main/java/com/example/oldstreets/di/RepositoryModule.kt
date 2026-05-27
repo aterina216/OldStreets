@@ -1,7 +1,9 @@
 package com.example.oldstreets.di
 
+import com.example.oldstreets.data.db.dao.HistoryDao
 import com.example.oldstreets.data.remote.api.PastVuApi
 import com.example.oldstreets.data.repository.AdressRepositoryImpl
+import com.example.oldstreets.data.repository.HistoryRepository
 import com.example.oldstreets.data.repository.PhotoRepositoryImpl
 import com.example.oldstreets.domain.repository.AddressRepository
 import com.example.oldstreets.domain.repository.PhotoRepository
