@@ -18,12 +18,13 @@ import com.example.oldstreets.ui.screen.HistoryScreen
 import com.example.oldstreets.ui.screen.LocationScreen
 import com.example.oldstreets.ui.screen.PhotoDetailScreen
 import com.example.oldstreets.ui.screen.SettingsScreen
+import com.example.oldstreets.ui.viewmodel.FavoriteViewModel
 import com.example.oldstreets.ui.viewmodel.HistoryViewModel
 import com.example.oldstreets.ui.viewmodel.MainViewModel
 import java.net.URLDecoder
 
 @Composable
-fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel) {
+fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel, favoriteViewModel: FavoriteViewModel) {
 
     val navController = rememberNavController()
 
@@ -56,7 +57,11 @@ fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel)
             }
 
             composable("favorites") {
-                FavoritesScreen()
+                FavoritesScreen(
+                    viewModel = favoriteViewModel,
+                    mainViewModel = viewModel,
+                    navController = navController
+                )
             }
             composable("history") {
                 HistoryScreen(historyViewModel, navController)

@@ -1,8 +1,10 @@
 package com.example.oldstreets.di
 
+import com.example.oldstreets.data.repository.FavoriteRepository
 import com.example.oldstreets.data.repository.HistoryRepository
 import com.example.oldstreets.domain.repository.AddressRepository
 import com.example.oldstreets.domain.repository.PhotoRepository
+import com.example.oldstreets.ui.viewmodel.FavoriteViewModelFactory
 import com.example.oldstreets.ui.viewmodel.HistoryViewModelFactory
 import com.example.oldstreets.ui.viewmodel.MainViewmodelFactory
 import dagger.Module
@@ -15,13 +17,20 @@ class ViewmodelFactoryModule {
     @Provides
     @Singleton
     fun provideViewmodelFactory(repo: AddressRepository, photoRepository: PhotoRepository,
-                                historyRepository: HistoryRepository): MainViewmodelFactory {
-        return MainViewmodelFactory(repo, photoRepository, historyRepository)
+                                historyRepository: HistoryRepository,
+                                favoriteRepository: FavoriteRepository): MainViewmodelFactory {
+        return MainViewmodelFactory(repo, photoRepository, historyRepository, favoriteRepository)
     }
 
     @Provides
     @Singleton
     fun provideHistoryViewModelFactory(repository: HistoryRepository): HistoryViewModelFactory {
         return HistoryViewModelFactory(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFavoriteViewModelFactory(repository: FavoriteRepository): FavoriteViewModelFactory {
+        return FavoriteViewModelFactory(repository)
     }
 }

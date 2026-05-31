@@ -9,8 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.twotone.Favorite
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -20,11 +23,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -40,6 +45,8 @@ fun PhotoDetailScreen(
 ) {
 
     val context = LocalContext.current
+    val favoriteIds by viewModel.favoriteIds.collectAsStateWithLifecycle()
+    val isFavorite = favoriteIds.contains(photo.id)
 
     LaunchedEffect(photo) {
         viewModel.addToHistory(photo)
@@ -97,6 +104,30 @@ fun PhotoDetailScreen(
                     if (photo.year != null)
                         Text("Год: ${photo.year}", style = MaterialTheme.typography.labelMedium)
                 }
+            }
+
+            FloatingActionButton(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(16.dp),
+                onClick = {
+                    if (isFavorite) {
+                        viewModel.deleteFromFavorite(photo.id)
+                    }
+                    else {
+                        viewModel.addToFavorites(photo)
+                    }
+                },
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = if (isFavorite) MaterialTheme.colorScheme.error else
+                MaterialTheme.colorScheme.onSurface
+            ) {
+                Icon(
+                    imageVector = if (isFavorite) Icons.Filled.Favorite
+                    else Icons.TwoTone.Favorite,
+                    contentDescription = if (isFavorite) "Удалить из избранного"
+                    else "Добавить в избранное"
+                )
             }
         }
     }

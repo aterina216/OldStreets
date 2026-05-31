@@ -16,6 +16,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.oldstreets.ui.navigation.InitNavigation
 import com.example.oldstreets.ui.screen.LocationScreen
 import com.example.oldstreets.ui.theme.OldStreetsTheme
+import com.example.oldstreets.ui.viewmodel.FavoriteViewModel
+import com.example.oldstreets.ui.viewmodel.FavoriteViewModelFactory
 import com.example.oldstreets.ui.viewmodel.HistoryViewModel
 import com.example.oldstreets.ui.viewmodel.HistoryViewModelFactory
 import com.example.oldstreets.ui.viewmodel.MainViewModel
@@ -32,18 +34,23 @@ class MainActivity : ComponentActivity() {
     lateinit var historyViewModelFactory: HistoryViewModelFactory
     private lateinit var historyViewModel: HistoryViewModel
 
+    @Inject
+    lateinit var favoriteViewModelFactory: FavoriteViewModelFactory
+    private lateinit var favoriteViewModel: FavoriteViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
 
         (application as OldStreetApp).appComponent.inject(this)
         viewModel = ViewModelProvider(this, viewmodelFactory)[MainViewModel::class]
         historyViewModel = ViewModelProvider(this, historyViewModelFactory)[HistoryViewModel::class]
+        favoriteViewModel = ViewModelProvider(this, favoriteViewModelFactory)[FavoriteViewModel::class]
 
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContent {
             OldStreetsTheme {
-                InitNavigation(viewModel, historyViewModel)
+                InitNavigation(viewModel, historyViewModel, favoriteViewModel)
             }
         }
     }
