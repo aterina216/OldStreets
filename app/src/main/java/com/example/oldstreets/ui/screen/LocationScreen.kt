@@ -13,9 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -26,6 +30,9 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -218,6 +225,20 @@ fun LocationScreen(viewModel: MainViewModel, navController: NavController) {
             }
         }
 
+        FilledTonalButton(onClick = {navController.navigate("map")},
+            modifier = Modifier.fillMaxWidth()
+                .height(48.dp),
+            shape = MaterialTheme.shapes.medium) {
+            Icon(Icons.Default.Map,
+                contentDescription = "Выбрать точку на карте",
+                modifier = Modifier.size(20.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Открыть карту",
+                style = MaterialTheme.typography.labelLarge
+            )
+        }
+
         if (isLoading) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth(),
@@ -238,7 +259,7 @@ fun LocationScreen(viewModel: MainViewModel, navController: NavController) {
                 shape = MaterialTheme.shapes.small
             )
         }
-        if (coordinates != null && selectedStreetFiasId != null) {
+        if (coordinates != null) {
             Text(
                 text = "Фотографии прошлого",
                 fontSize = 20.sp,

@@ -57,6 +57,7 @@ class MainViewModel(private val adressRepository: AddressRepository,
     val photos: Flow<PagingData<HistoricalPhoto>> = _coordinates
         .filterNotNull()
         .flatMapLatest { (lat, lon) ->
+            Log.d("MapDebug", "flatMapLatest: loading photos for $lat, $lon")
             photoRepository.getHistoricalPhotos(lat, lon)
                 .cachedIn(viewModelScope)
         }
@@ -156,5 +157,11 @@ class MainViewModel(private val adressRepository: AddressRepository,
             favoriteRepository.deleteFavoritePhoto(id)
             _favoriteIds.value -= id
         }
+    }
+
+    fun setCoordinatesFromMap(lat: Double, lon: Double) {
+        _coordinates.value = null
+        Log.d("MapDebug", "setCoordinatesFromMap: lat=$lat, lon=$lon")
+        _coordinates.value = Pair(lat, lon)
     }
 }

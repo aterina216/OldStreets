@@ -16,6 +16,7 @@ import com.example.oldstreets.domain.model.HistoricalPhoto
 import com.example.oldstreets.ui.screen.FavoritesScreen
 import com.example.oldstreets.ui.screen.HistoryScreen
 import com.example.oldstreets.ui.screen.LocationScreen
+import com.example.oldstreets.ui.screen.MapScreen
 import com.example.oldstreets.ui.screen.PhotoDetailScreen
 import com.example.oldstreets.ui.screen.SettingsScreen
 import com.example.oldstreets.ui.viewmodel.FavoriteViewModel
@@ -68,6 +69,12 @@ fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel,
             }
             composable("settings") {
                 SettingsScreen()
+            }
+            composable("map") {
+                MapScreen(navController, onLocationSelected = {
+                    lat, lon ->
+                    viewModel.setCoordinatesFromMap(lat, lon)
+                })
             }
         }
     }
