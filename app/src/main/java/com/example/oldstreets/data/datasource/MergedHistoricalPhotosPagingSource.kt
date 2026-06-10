@@ -1,5 +1,6 @@
 package com.example.oldstreets.data.datasource
 
+import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.example.oldstreets.domain.model.HistoricalPhoto
@@ -10,7 +11,7 @@ class MergedHistoricalPhotosPagingSource(
 ): PagingSource<Int, HistoricalPhoto>() {
     override fun getRefreshKey(state: PagingState<Int, HistoricalPhoto>): Int? {
         return state.anchorPosition?.let {
-            anchorPosition ->
+                anchorPosition ->
             state.closestPageToPosition(anchorPosition)?.prevKey?.plus(1)
                 ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(1)
         }
@@ -20,8 +21,10 @@ class MergedHistoricalPhotosPagingSource(
         val pageKey = params.key ?: 1
         val loadSize = params.loadSize
 
+        Log.d("MERGED", "Load page $pageKey from ${sources.size} sources")
+
         val results = sources.map{
-            source ->
+                source ->
             try {
                 source.load(
                     LoadParams.Refresh(
@@ -41,9 +44,10 @@ class MergedHistoricalPhotosPagingSource(
         var error: Throwable? = null
 
         results.forEach {
-            result ->
+                result ->
             when(result) {
                 is LoadResult.Page -> {
+                    Log.d("MERGED", "Got ${result.data.size} photos from a source")
                     allPhotos.addAll(result.data)
                     if(result.nextKey != null) {
                         anyNextKe = maxOf((anyNextKe ?: result.nextKey)!!, result.nextKey!!)

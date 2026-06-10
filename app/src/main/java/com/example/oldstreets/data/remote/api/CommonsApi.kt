@@ -12,10 +12,9 @@ interface CommonsApi {
         @Query("format") format: String = "json",
         @Query("generator") generator: String = "geosearch",
         @Query("ggscoord") coord: String,
-        @Query("ggsradius") radius: Int = 500,
+        @Query("ggsradius") radius: Int = 2000,
         @Query("ggslimit") limit: Int = 1000,
         @Query("ggsnamespace") namespace: Int = 6,
-        @Query("ggsoffset") offset: Int = 0,
         @Query("prop") prop: String = "imageinfo",
         @Query("iiprop") iiprop: String = "url"
     ): CommonsPhotoResponse

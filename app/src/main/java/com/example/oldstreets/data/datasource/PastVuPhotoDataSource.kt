@@ -36,8 +36,12 @@ class PastVuPhotoDataSource @Inject constructor(
                 val paramJson = buildPastVuParams(lat, lon, offset, pageSize)
                 Log.d("PAGING", "PastVu request: $paramJson")
                 val response = api.getNearestPhotos(paramsJson = paramJson)
+                Log.d("PASTVU_RAW", "Response: ${response}")
+                Log.d("PASTVU_RAW", "Photos count: ${response.result.photos.size}")
+                Log.d("PASTVU_RAW", "First photo title: ${response.result.photos.firstOrNull()?.title}")
                 Log.d("PAGING", "PastVu response photos count: ${response.result.photos.size}")
 
+                Log.d("PASTVU_RAW", "Response received, photos: ${response.result.photos.size}")
                 val photos = response.result.photos.map {
                     pastVuPhoto ->
                     HistoricalPhoto(
@@ -49,11 +53,16 @@ class PastVuPhotoDataSource @Inject constructor(
                 }
                 val nextKey = if (photos.size == pageSize) page + 1 else null
 
-                return LoadResult.Page(
-                    data = photos,
-                    prevKey = if(page > 1) page - 1 else null,
-                    nextKey
-                )
+                return try {
+                    LoadResult.Page(
+                        data = photos,
+                        prevKey = if(page > 1) page - 1 else null,
+                        nextKey)
+                }
+                catch (e: Exception) {
+                    Log.e("PASTVU_ERROR", "Failed to load from PastVu", e)
+                    LoadResult.Error(e)
+                }
             }
         }
     }
@@ -62,6 +71,7 @@ class PastVuPhotoDataSource @Inject constructor(
         val params = mapOf(
             "geo" to listOf(lat, lon),
             "distance" to 2000,
+            "type" to "photo",
             "offset" to offset,
             "limit" to limit
         )

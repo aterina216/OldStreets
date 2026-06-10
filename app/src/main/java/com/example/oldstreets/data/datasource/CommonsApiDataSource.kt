@@ -31,7 +31,7 @@ class CommonsApiDataSource @Inject constructor(
                 Log.d("CommonsPaging", "load called, key=${params.key}, loadSize=${params.loadSize}")
                 return try {
                     val coord = "$lat|$lon"
-                    val radius = 500
+                    val radius = 2000
                     val pageSize = params.loadSize
                     val page = params.key ?: 1
                     val offset = (page - 1) * pageSize
@@ -39,7 +39,7 @@ class CommonsApiDataSource @Inject constructor(
                     Log.d("PhotoSource", "Commons: загружаю фото для $lat, $lon, страница $page")
 
                     val response = commonsApi.getNearbyPhotos(
-                        coord = coord, radius = radius, limit = pageSize, offset = offset
+                        coord = coord, radius = radius, limit = 500
                     )
                     val photos = extractPhotoFromResponse(response)
                     Log.d("CommonsPaging", "Loaded ${photos.size} photos, page=$page")

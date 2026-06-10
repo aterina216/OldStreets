@@ -1,5 +1,6 @@
 package com.example.oldstreets.data.repository
 
+import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -27,6 +28,7 @@ class PhotoRepositoryImpl @Inject constructor(
         val pagingSource = dataSources.mapNotNull { it.getHistoricalPhotos(lat, lon) }
             ?: return flowOf(PagingData.empty())
 
+        Log.d("REPO", "Found ${pagingSource.size} sources for ($lat, $lon)")
         val mergedSource = MergedHistoricalPhotosPagingSource(pagingSource)
 
         return Pager(
