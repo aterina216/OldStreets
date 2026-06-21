@@ -22,6 +22,8 @@ import com.example.oldstreets.ui.viewmodel.HistoryViewModel
 import com.example.oldstreets.ui.viewmodel.HistoryViewModelFactory
 import com.example.oldstreets.ui.viewmodel.MainViewModel
 import com.example.oldstreets.ui.viewmodel.MainViewmodelFactory
+import com.example.oldstreets.ui.viewmodel.SettingsViewModel
+import com.example.oldstreets.ui.viewmodel.SettingsViewModelFactory
 import javax.inject.Inject
 
 class MainActivity : ComponentActivity() {
@@ -38,19 +40,24 @@ class MainActivity : ComponentActivity() {
     lateinit var favoriteViewModelFactory: FavoriteViewModelFactory
     private lateinit var favoriteViewModel: FavoriteViewModel
 
+    @Inject
+    lateinit var settingsViewModelFactory: SettingsViewModelFactory
+    private lateinit var settingsViewModel: SettingsViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
 
         (application as OldStreetApp).appComponent.inject(this)
         viewModel = ViewModelProvider(this, viewmodelFactory)[MainViewModel::class]
         historyViewModel = ViewModelProvider(this, historyViewModelFactory)[HistoryViewModel::class]
         favoriteViewModel = ViewModelProvider(this, favoriteViewModelFactory)[FavoriteViewModel::class]
+        settingsViewModel = ViewModelProvider(this, settingsViewModelFactory)[SettingsViewModel::class]
 
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContent {
-            OldStreetsTheme {
-                InitNavigation(viewModel, historyViewModel, favoriteViewModel)
+            OldStreetsTheme(viewModel = settingsViewModel) {
+                InitNavigation(viewModel, historyViewModel, favoriteViewModel, settingsViewModel)
             }
         }
     }

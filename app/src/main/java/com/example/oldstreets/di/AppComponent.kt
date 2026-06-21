@@ -7,8 +7,11 @@ import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Singleton
 
-@Component(modules = [NetworkModule::class, RepositoryModule::class, ViewmodelFactoryModule::class,
-    PhotoRepoModule::class, PhotoDataSourceModule::class, DatabaseModule::class, OtherRepositoryModule::class])
+@Component(
+    modules = [NetworkModule::class, RepositoryModule::class, ViewmodelFactoryModule::class,
+        PhotoRepoModule::class, PhotoDataSourceModule::class, DatabaseModule::class, OtherRepositoryModule::class,
+        DataStoreModule::class]
+)
 @Singleton
 interface AppComponent {
     fun inject(app: OldStreetApp)

@@ -6,7 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -22,17 +24,24 @@ import com.example.oldstreets.ui.screen.SettingsScreen
 import com.example.oldstreets.ui.viewmodel.FavoriteViewModel
 import com.example.oldstreets.ui.viewmodel.HistoryViewModel
 import com.example.oldstreets.ui.viewmodel.MainViewModel
+import com.example.oldstreets.ui.viewmodel.SettingsViewModel
 import java.net.URLDecoder
 
 @Composable
-fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel, favoriteViewModel: FavoriteViewModel) {
+fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel, favoriteViewModel: FavoriteViewModel,
+                   settingsViewModel: SettingsViewModel) {
 
     val navController = rememberNavController()
+    val initStart by settingsViewModel.initialStart.collectAsStateWithLifecycle()
+
+    if (initStart == null) {
+        return
+    }
 
     Scaffold (bottomBar = {BottomBar(navController)})
     { paddingValues ->
 
-        NavHost(navController, "home", modifier = Modifier.padding(paddingValues)) {
+        NavHost(navController, startDestination = initStart!!, modifier = Modifier.padding(paddingValues)) {
             composable("home") {
                 LocationScreen(viewModel, navController)
             }
@@ -68,7 +77,7 @@ fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel,
                 HistoryScreen(historyViewModel, navController)
             }
             composable("settings") {
-                SettingsScreen()
+                SettingsScreen(settingsViewModel)
             }
             composable("map") {
                 MapScreen(navController, onLocationSelected = {

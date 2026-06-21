@@ -11,9 +11,12 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.oldstreets.ui.viewmodel.SettingsViewModel
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
@@ -38,12 +41,13 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun OldStreetsTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    viewModel: SettingsViewModel,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
+
+    val themePrefs by viewModel.darkMode.collectAsStateWithLifecycle()
+
+   /* val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -51,10 +55,16 @@ fun OldStreetsTheme(
 
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
+    }*/
+
+    val isDark = when(themePrefs) {
+        "dark" -> true
+        "light" -> false
+        else -> isSystemInDarkTheme()
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (isDark) DarkColorScheme else LightColorScheme,
         typography = Typography,
         shapes = Shapes(
             small = RoundedCornerShape(4.dp),
