@@ -6,4 +6,5 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 object PreferencesKeys {
     val DARK_MODE = stringPreferencesKey("theme")
     val start_activity = stringPreferencesKey("start")
+    val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
 }

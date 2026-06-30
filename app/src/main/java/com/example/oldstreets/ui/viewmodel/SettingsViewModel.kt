@@ -20,6 +20,9 @@ class SettingsViewModel(private val repository: SettingsRepository): ViewModel()
     private var _initialStart = MutableStateFlow<String?>(null)
     val initialStart: StateFlow<String?> = _initialStart
 
+    val isNotificationsEnabled: StateFlow<Boolean> = repository.isNotificationsEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
     init {
         viewModelScope.launch {
             repository.start_activity.collect {
@@ -41,6 +44,12 @@ class SettingsViewModel(private val repository: SettingsRepository): ViewModel()
     fun setStartActivity(path: String) {
         viewModelScope.launch {
             repository.setStartActivity(path)
+        }
+    }
+
+    fun setNotificationsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            repository.setNotificationsEnabled(enabled)
         }
     }
 }

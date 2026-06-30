@@ -18,6 +18,11 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
         prefs -> prefs[PreferencesKeys.start_activity] ?: "home"
     }
 
+    val isNotificationsEnabled: Flow<Boolean> = dataStore.data.map {
+        prefs ->
+        prefs[PreferencesKeys.NOTIFICATIONS_ENABLED] ?: true
+    }
+
     suspend fun setDarkMode(theme: String) {
         dataStore.edit { prefs ->
             prefs[PreferencesKeys.DARK_MODE] = theme
@@ -27,6 +32,12 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
     suspend fun setStartActivity(path: String) {
         dataStore.edit { prefs ->
             prefs[PreferencesKeys.start_activity] = path
+        }
+    }
+
+    suspend fun setNotificationsEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[PreferencesKeys.NOTIFICATIONS_ENABLED] = enabled
         }
     }
 }

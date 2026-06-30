@@ -25,11 +25,14 @@ import com.example.oldstreets.ui.viewmodel.FavoriteViewModel
 import com.example.oldstreets.ui.viewmodel.HistoryViewModel
 import com.example.oldstreets.ui.viewmodel.MainViewModel
 import com.example.oldstreets.ui.viewmodel.SettingsViewModel
+import com.example.oldstreets.utils.RequestNotificationPermission
 import java.net.URLDecoder
 
 @Composable
 fun InitNavigation(viewModel: MainViewModel, historyViewModel: HistoryViewModel, favoriteViewModel: FavoriteViewModel,
                    settingsViewModel: SettingsViewModel) {
+
+    RequestNotificationPermission()
 
     val navController = rememberNavController()
     val initStart by settingsViewModel.initialStart.collectAsStateWithLifecycle()

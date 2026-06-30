@@ -10,7 +10,7 @@ import javax.inject.Singleton
 @Component(
     modules = [NetworkModule::class, RepositoryModule::class, ViewmodelFactoryModule::class,
         PhotoRepoModule::class, PhotoDataSourceModule::class, DatabaseModule::class, OtherRepositoryModule::class,
-        DataStoreModule::class]
+        DataStoreModule::class, NotificationsModule::class]
 )
 @Singleton
 interface AppComponent {
